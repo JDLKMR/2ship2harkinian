@@ -2674,11 +2674,27 @@ typedef enum {
 
     // #### `result`
     // ```c
+<<<<<<< ours
     // this->unk152 > 0
     // ```
     // #### `args`
     // - `*EnItem00`
     VB_UPDATE_ITEM00
+=======
+    // false
+    // ```
+    // #### `args`
+    // - `*s8` (control stick spin angles array)
+    VB_SHOULD_QUICKSPIN,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `Player*` (player)
+    VB_SHOULD_OVERSHOULDER_AIM,
+>>>>>>> theirs
 } GIVanillaBehavior;
 
 #endif
