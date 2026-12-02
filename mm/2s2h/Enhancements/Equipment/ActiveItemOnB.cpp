@@ -2,18 +2,14 @@
 #include "2s2h/GameInteractor/GameInteractor.h"
 #include "2s2h/ShipInit.hpp"
 
-<<<<<<< ours
 #define CVAR_NAME "gEnhancements.Equipment.ActiveItemOnB"
 #define CVAR CVarGetInteger(CVAR_NAME, 0)
 
-=======
->>>>>>> theirs
 extern "C" {
 #include "z64interface.h"
 #include "variables.h"
 
 void Player_UseItem(PlayState* play, Player* player, ItemId item);
-<<<<<<< ours
 s32 Player_UpperAction_7(Player* thisx, PlayState* play);
 s32 Player_UpperAction_8(Player* thisx, PlayState* play);
 
@@ -41,21 +37,6 @@ constexpr bool IsThirdPersonItem(ItemId item) {
 
 constexpr bool IsItemInScope(ItemId item) {
     return IsFirstPersonItem(item) || IsThirdPersonItem(item);
-=======
-}
-
-constexpr bool IsFirstPersonItem(ItemId item) {
-    return item != ITEM_NONE && (item == ITEM_BOW || item == ITEM_BOW_FIRE || item == ITEM_BOW_ICE ||
-                                 item == ITEM_BOW_LIGHT || item == ITEM_HOOKSHOT);
-}
-
-constexpr bool IsThirdPersonItem(ItemId item) {
-    return item != ITEM_NONE && (item == ITEM_DEKU_STICK || item == ITEM_SWORD_GREAT_FAIRY);
-}
-
-constexpr bool IsItemInScope(ItemId item) {
-    return item != ITEM_NONE && (IsFirstPersonItem(item) || IsThirdPersonItem(item));
->>>>>>> theirs
 }
 
 constexpr bool PlayerHoldsItem(Player* player) {
@@ -63,7 +44,6 @@ constexpr bool PlayerHoldsItem(Player* player) {
 }
 
 constexpr bool IsAiming(Player* player) {
-<<<<<<< ours
     // z-target check (including overshoulder, excluding target lock)
     bool aimingBox = (player->unk_AA5 == PLAYER_UNKAA5_3);
     bool transitionState = (player->unk_AA5 == PLAYER_UNKAA5_0);
@@ -71,12 +51,6 @@ constexpr bool IsAiming(Player* player) {
     bool itemFire = (player->upperActionFunc == Player_UpperAction_8);
     bool targetLock = (player->focusActor != NULL);
     return ((aimingBox || (transitionState && (itemDrawnInFirstPerson || itemFire))) && !targetLock);
-=======
-    return (player->unk_AA5 == PLAYER_UNKAA5_3 ||
-            ( // overshoulder
-                player->unk_AA5 == PLAYER_UNKAA5_0 && (player->stateFlags1 & PLAYER_STATE1_PARALLEL) &&
-                player->focusActor == NULL));
->>>>>>> theirs
 }
 
 constexpr bool IsHoldingScoped(Player* player) {
@@ -89,7 +63,6 @@ static struct ButtonState {
     ItemId stored = ITEM_NONE;
     ItemId override = ITEM_NONE;
     bool frameOverridden = false;
-<<<<<<< ours
     char* iconOverride = NULL;
 } mBButtonState;
 
@@ -110,21 +83,13 @@ static bool IsHeldItemClicked(ItemId heldItem, bool isDpad) {
 }
 
 static void HandleGetItemOnButton(bool* should, EquipSlot slot, ItemId* pressedItem, bool isDpad) {
-=======
-} mBButtonState;
-
-static void HandleGetItemOnButton(bool* should, EquipSlot slot, ItemId* pressedItem) {
->>>>>>> theirs
     Player* player = GET_PLAYER(gPlayState);
 
     if (player->transformation != PLAYER_FORM_HUMAN) {
         return;
     }
-<<<<<<< ours
 
     // Player is wearing a mask that changes the B button action
-=======
->>>>>>> theirs
     if (player->currentMask == PLAYER_MASK_BLAST || player->currentMask == PLAYER_MASK_BREMEN ||
         player->currentMask == PLAYER_MASK_KAMARO) {
         return;
@@ -132,11 +97,7 @@ static void HandleGetItemOnButton(bool* should, EquipSlot slot, ItemId* pressedI
 
     ItemId heldItem = (ItemId)player->heldItemId;
 
-<<<<<<< ours
     if (!isDpad && slot == EQUIP_SLOT_B) {
-=======
-    if (slot == EQUIP_SLOT_B) {
->>>>>>> theirs
         if (IsHoldingScoped(player)) {
             // fixes camera
             if (IsFirstPersonItem(heldItem) && IsAiming(player)) {
@@ -156,22 +117,15 @@ static void HandleGetItemOnButton(bool* should, EquipSlot slot, ItemId* pressedI
         }
     } else if (IsItemInScope(*pressedItem)) {
         if (IsHoldingScoped(player) && heldItem == *pressedItem) {
-<<<<<<< ours
             // forces it to wait for exact click, not button hold
             if (IsHeldItemClicked(heldItem, isDpad)) {
                 Player_PutAway(player);
-=======
-            // put away
-            if (player->heldItemAction > PLAYER_IA_LAST_USED) {
-                Player_UseItem(gPlayState, player, ITEM_NONE);
->>>>>>> theirs
             }
             *pressedItem = ITEM_NONE;
         }
     }
 }
 
-<<<<<<< ours
 void UpdateBButtonView(Player* player) {
     if (IsHoldingScoped(player)) {
         char* icon = (char*)gItemIcons[(ItemId)player->heldItemId];
@@ -192,14 +146,6 @@ void RestoreBButtonItem() {
     if (!mBButtonState.frameOverridden) {
         return;
     }
-=======
-// keeps EQUIP_SLOT_B integrity
-void RestoreBButtonItem(Actor* actor) {
-    if (!mBButtonState.frameOverridden) {
-        return;
-    }
-    // assert(mBButtonState.stored != ITEM_NONE);
->>>>>>> theirs
     auto* item = &BUTTON_ITEM_EQUIP(CUR_FORM, EQUIP_SLOT_B);
 
     if (*item != mBButtonState.override && !IsItemInScope((ItemId)*item)) {
@@ -211,7 +157,6 @@ void RestoreBButtonItem(Actor* actor) {
     mBButtonState.override = ITEM_NONE;
 }
 
-<<<<<<< ours
 void PlayerUpdate(Actor* actor) {
     Player* player = (Player*)actor;
     UpdateBButtonView(player);
@@ -228,18 +173,10 @@ void CleanupBButtonSlot() {
         Interface_LoadItemIcon(gPlayState, EQUIP_SLOT_B);
     }
     mBButtonState.iconOverride = NULL;
-=======
-void CleanupBButtonSlot() {
-    if (mBButtonState.stored != ITEM_NONE && !CVarGetInteger("gEnhancements.Equipment.ActiveItemOnB", 0)) {
-        RestoreBButtonItem(nullptr);
-        mBButtonState.stored = ITEM_NONE;
-    }
->>>>>>> theirs
 }
 
 void RegisterActiveItemOnB() {
     CleanupBButtonSlot();
-<<<<<<< ours
     COND_VB_SHOULD(VB_GET_ITEM_ON_BUTTON, CVAR, {
         EquipSlot slot = (EquipSlot)va_arg(args, int);
         ItemId* item = va_arg(args, ItemId*);
@@ -256,15 +193,3 @@ void RegisterActiveItemOnB() {
 }
 
 static RegisterShipInitFunc initFunc(RegisterActiveItemOnB, { CVAR_NAME });
-=======
-    COND_VB_SHOULD(VB_GET_ITEM_ON_BUTTON, CVarGetInteger("gEnhancements.Equipment.ActiveItemOnB", 0), {
-        EquipSlot slot = (EquipSlot)va_arg(args, int);
-        ItemId* item = va_arg(args, ItemId*);
-        HandleGetItemOnButton(should, slot, item);
-    });
-    COND_ID_HOOK(OnActorUpdate, ACTOR_PLAYER, CVarGetInteger("gEnhancements.Equipment.ActiveItemOnB", 0),
-                 RestoreBButtonItem);
-}
-
-static RegisterShipInitFunc initFunc(RegisterActiveItemOnB, { "gEnhancements.Equipment.ActiveItemOnB" });
->>>>>>> theirs

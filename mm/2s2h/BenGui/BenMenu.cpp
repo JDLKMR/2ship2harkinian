@@ -1184,10 +1184,6 @@ void BenMenu::AddEnhancements() {
         .CVar("gEnhancements.Equipment.InvertShieldY")
         .Options(CheckboxOptions().Tooltip(
             "Invert the Y axis while holding the shield so that it moves up with the left stick."));
-<<<<<<< ours
-    AddWidget(path, "Active Item on B", WIDGET_CVAR_CHECKBOX)
-        .CVar("gEnhancements.Equipment.ActiveItemOnB")
-=======
     AddWidget(path, "Mouse Shielding Enabled", WIDGET_CVAR_CHECKBOX)
         .CVar("gEnhancements.Equipment.MouseShielding.Enable")
         .PreFunc([](WidgetInfo& info) { info.isHidden = mBenMenu->disabledMap.at(DISABLE_FOR_MOUSE_OFF).active; })
@@ -1205,9 +1201,8 @@ void BenMenu::AddEnhancements() {
         .PreFunc([](WidgetInfo& info) { info.isHidden = mBenMenu->disabledMap.at(DISABLE_FOR_MOUSE_OFF).active; })
         .Options(CheckboxOptions().DefaultValue(false).Tooltip("Allows to perform Spin Attack with Mouse."
                                                                "Requires precise enough circular movement."));
-    AddWidget(path, "Great Fairy Sword B-Button Attack", WIDGET_CVAR_CHECKBOX)
-        .CVar("gEnhancements.Equipment.GreatFairySwordBButton")
->>>>>>> theirs
+    AddWidget(path, "Active Item on B", WIDGET_CVAR_CHECKBOX)
+        .CVar("gEnhancements.Equipment.ActiveItemOnB")
         .Options(CheckboxOptions().Tooltip(
             "Press B to use the item currently held by Link (Bow, Hookshot, Great Fairy's Sword and Deku Stick). "
             "Second press on item unequips it."));
@@ -1215,11 +1210,6 @@ void BenMenu::AddEnhancements() {
         .CVar("gEnhancements.Player.InvertZoraSwimY")
         .Options(CheckboxOptions().DefaultValue(true).Tooltip(
             "Invert the Y axis while swimming as Zora with the left stick."));
-    AddWidget(path, "Active Item on B", WIDGET_CVAR_CHECKBOX)
-        .CVar("gEnhancements.Equipment.ActiveItemOnB")
-        .Options(CheckboxOptions().Tooltip(
-            "Press B to use the item currently held by Link (Bow, Hookshot, Great Fairy's Sword and Deku Stick). "
-            "Second press on item unequips it."));
 
     path.column = SECTION_COLUMN_2;
     AddWidget(path, "Modes", WIDGET_SEPARATOR_TEXT);

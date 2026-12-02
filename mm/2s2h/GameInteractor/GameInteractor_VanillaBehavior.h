@@ -2674,13 +2674,14 @@ typedef enum {
 
     // #### `result`
     // ```c
-<<<<<<< ours
     // this->unk152 > 0
     // ```
     // #### `args`
     // - `*EnItem00`
-    VB_UPDATE_ITEM00
-=======
+    VB_UPDATE_ITEM00,
+
+    // #### `result`
+    // ```c
     // false
     // ```
     // #### `args`
@@ -2694,7 +2695,6 @@ typedef enum {
     // #### `args`
     // - `Player*` (player)
     VB_SHOULD_OVERSHOULDER_AIM,
->>>>>>> theirs
 } GIVanillaBehavior;
 
 #endif
